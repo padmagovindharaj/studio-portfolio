@@ -1,0 +1,165 @@
+// Seed content for the database. The API also serves this directly when no
+// DATABASE_URL is configured, so a fresh deploy renders before the DB exists.
+
+export const WORK_FILTERS = ['All', 'Web apps', 'Websites', 'E-commerce', 'UI/UX', 'Development', 'Concepts'];
+
+export const workItems = [
+  {
+    id: 'expense-tracker',
+    projectSlug: 'expense-tracker',
+    title: 'Expense tracker · Flagship product',
+    description: 'Our own full-stack web application: frontend, backend, database and business logic. Name, screenshots and features coming soon.',
+    categories: ['Web apps', 'Development', 'UI/UX'],
+    status: 'flagship',
+    art: { kind: 'dashboard' },
+    wide: true,
+  },
+  {
+    id: 'rudho-store',
+    projectSlug: 'rudho',
+    title: 'Rudho · E-commerce store',
+    description: 'A story-led online store for a natural personal-care brand, live at rudho.in.',
+    categories: ['E-commerce', 'UI/UX', 'Development'],
+    status: 'live',
+    art: { kind: 'image', image: 'tb5' },
+  },
+  {
+    id: 'rudho-product-pages',
+    projectSlug: 'rudho',
+    title: 'Rudho · Product pages',
+    description: 'Shop by category and by material, quick view, wishlist, Add to Cart and Buy Now.',
+    categories: ['E-commerce', 'UI/UX'],
+    status: 'client',
+    art: { kind: 'image', image: 'obhb' },
+  },
+  {
+    id: 'rudho-checkout',
+    projectSlug: 'rudho',
+    title: 'Rudho · Checkout',
+    description: 'Cashfree payments, gift cards, order tracking and PDF invoices.',
+    categories: ['E-commerce', 'Development'],
+    status: 'client',
+    art: { kind: 'image', image: 'loofah' },
+  },
+  {
+    id: 'rudho-b2b',
+    projectSlug: 'rudho',
+    title: 'Rudho · B2B & export',
+    description: 'Separate enquiry pages for hospitality, bulk and export buyers, plus artisans.',
+    categories: ['Websites', 'Development'],
+    status: 'client',
+    art: { kind: 'image', image: 'comb' },
+  },
+  {
+    id: 'rudho-growth',
+    projectSlug: 'rudho',
+    title: 'Rudho · Growth setup',
+    description: 'Pinterest and Snapchat tracking, newsletter sign-up and recent-purchase pop-ups.',
+    categories: ['E-commerce'],
+    status: 'client',
+    art: { kind: 'growth' },
+  },
+  {
+    id: 'concept-fashion',
+    projectSlug: null,
+    title: 'Concept · Fashion storefront',
+    description: 'A self-initiated design study: lookbook home page, size guide and a two-step checkout.',
+    categories: ['Concepts', 'UI/UX'],
+    status: 'concept',
+    art: { kind: 'fashion' },
+  },
+  {
+    id: 'next-project',
+    projectSlug: null,
+    title: 'Your next project',
+    description: 'Space for your next client launch: a screenshot, one result and a link.',
+    categories: ['Coming soon'],
+    status: 'soon',
+    art: { kind: 'placeholder' },
+  },
+].map((item, i) => ({ wide: false, sortOrder: i + 1, ...item }));
+
+export const projects = [
+  {
+    slug: 'expense-tracker',
+    name: 'Expense tracker',
+    layout: 'placeholder',
+    nextSlug: 'rudho',
+    details: {
+      badge: 'Placeholder · waiting for details',
+      title: 'Flagship product: expense tracker',
+      body: 'A complete software application we designed and built ourselves, with a frontend, backend, database and business logic. It shows that we build working products, not just static websites.',
+      slots: [
+        { label: 'Product name', hint: 'To add' },
+        { label: 'Screenshots', hint: '3–4 key screens' },
+        { label: 'Key features', hint: 'What it lets users do' },
+        { label: 'Stack', hint: 'Frontend · backend · database' },
+        { label: 'Live link or demo', hint: 'If available' },
+        { label: 'Results', hint: 'Users, time saved, feedback' },
+      ],
+    },
+  },
+  {
+    slug: 'rudho',
+    name: 'Rudho',
+    layout: 'case-study',
+    nextSlug: 'expense-tracker',
+    details: {
+      category: 'D2C e-commerce · Sustainable living',
+      summary: 'An online store for Rudho, an Indian brand of natural everyday essentials made from neem wood, bamboo, copper and natural fibres, sold to shoppers and to businesses.',
+      liveUrl: 'https://rudho.in',
+      facts: [
+        { label: 'Client', value: 'Rudho' },
+        { label: 'Industry', value: 'Natural personal care' },
+        { label: 'Scope', value: 'Design, build, launch' },
+        { label: 'Platform', value: 'WooCommerce + Elementor' },
+        { label: 'Live site', value: 'rudho.in ↗', href: 'https://rudho.in' },
+      ],
+      chapters: [
+        {
+          label: '01 · The problem',
+          title: 'A new brand with two audiences',
+          body: 'Give a new sustainable brand a warm, premium storefront that tells its “rooted in India” story, sells direct to customers, and also brings in B2B, hospitality and export enquiries.',
+          points: [
+            'Tell the “rooted in India” story without slowing down shopping',
+            'Sell personal-care products direct to shoppers',
+            'Bring in B2B, hospitality and export enquiries on the same site',
+          ],
+        },
+        {
+          label: '02 · What we built',
+          title: 'One store, built to sell and to win trade buyers',
+          body: 'A WooCommerce store built with Elementor: a story-led home page, shopping by category and by material, Add to Cart and Buy Now, wishlist, quick view, gift cards and Cashfree payments, plus pages for B2B & hospitality, export, and artisans.',
+          points: [
+            'Story-led home page that leads into the catalogue',
+            'Two ways to browse: by category and by material',
+            'Separate enquiry pages for each kind of business buyer',
+          ],
+        },
+      ],
+      featureGroups: [
+        { title: 'Shopping', items: ['Shop by category', 'Shop by material', 'Quick view', 'Wishlist'] },
+        { title: 'Checkout', items: ['Add to Cart & Buy Now', 'Cashfree payments', 'Gift cards', 'PDF invoices'] },
+        { title: 'Growth', items: ['Pinterest tracking', 'Snapchat tracking', 'Newsletter sign-up', 'Recent-purchase pop-ups'] },
+        { title: 'Business', items: ['B2B & hospitality page', 'Export enquiries', 'Artisans & makers page', 'Order tracking'] },
+      ],
+      screens: 'rudho',
+      stack: [
+        { name: 'WordPress', role: 'CMS' },
+        { name: 'WooCommerce', role: 'store engine' },
+        { name: 'Elementor', role: 'page design' },
+        { name: 'Cashfree', role: 'payments' },
+        { name: 'Pinterest tag', role: 'ads tracking' },
+        { name: 'Snapchat pixel', role: 'ads tracking' },
+        { name: 'Order tracking', role: 'post-purchase' },
+        { name: 'PDF invoices', role: 'GST-ready docs' },
+      ],
+      results: [
+        { value: '10', label: 'Products live across the catalogue' },
+        { value: '4', label: 'Shop categories, plus browse by material' },
+        { value: '3', label: 'Business enquiry pages: B2B & hospitality, export, artisans' },
+      ],
+      resultsPending: 'Orders, conversion rate or revenue growth, once Rudho shares them',
+    },
+  },
+];
