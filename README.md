@@ -103,15 +103,11 @@ Other scripts: `npm test`, `npm run lint`, `npm run build`, `npm run preview`.
    The site is live straight away using the seed content.
 3. Add the database: in the project, **Storage → Create Database → Neon (Postgres)**, and
    connect it to the project. Vercel adds `DATABASE_URL` (pooled) to the environment.
-4. Create the tables and load the content once, from your machine:
-   ```bash
-   npx vercel link
-   npx vercel env pull .env      # brings DATABASE_URL down
-   npm run db:migrate
-   npm run db:seed
-   ```
-5. Redeploy (Deployments → ⋯ → Redeploy). Check `https://<your-site>/api/health` shows
-   `"database": "connected"`.
+4. Redeploy (Deployments → ⋯ → Redeploy). Every build runs `npm run vercel-build`, which
+   creates the tables and loads the content from `server/data/seed.js` whenever
+   `DATABASE_URL` is set, then builds the site. No commands to run by hand.
+5. Check `https://<your-site>/api/health` shows `"database": "connected"`, and send a test
+   message from the contact page.
 6. Custom domain: **Settings → Domains**, add the domain and follow the DNS steps.
 
 Every push to `main` then deploys automatically; pull requests get preview URLs.
@@ -120,8 +116,8 @@ Every push to `main` then deploys automatically; pull requests get preview URLs.
 
 - Studio name, email, phone, socials, about text, testimonials, FAQ: `client/src/content/site.js`
   (search for `PLACEHOLDER`).
-- Projects and gallery cards: `server/data/seed.js`, then `npm run db:seed` (it upserts, so it is
-  safe to re-run). A card links to a project page through `projectSlug`.
+- Projects and gallery cards: `server/data/seed.js`. The next deploy upserts it into the database
+  (locally: `npm run db:seed`). The seed file is the source of truth for project content. A card links to a project page through `projectSlug`.
 - Reading enquiries: `SELECT * FROM contact_messages ORDER BY created_at DESC;` in the Neon
   console. Mark them with `status = 'replied'` or `'archived'`.
 
